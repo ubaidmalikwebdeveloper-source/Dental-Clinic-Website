@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexDental | Elite Dental & Implant Studio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #050a14;
+            color: #cbd5e1;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Glassmorphic Effects */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(6, 182, 212, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(6, 182, 212, 0.15);
+        }
+
+        .text-primary { color: #06b6d4; }
+        .bg-primary { background-color: #06b6d4; }
+
+        /* Scroll Progress Bar */
+        #scroll-progress {
+            height: 4px;
+            background: #06b6d4;
+            width: 0%;
+            position: fixed;
+            top: 0;
+            z-index: 100;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Hero Background Overlay */
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(5, 10, 20, 0.95), rgba(5, 10, 20, 0.75)), url('https://images.unsplash.com/photo-1629909613654-28e377c37b80?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Loading Spinner */
+        #loading-spinner {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #050a14;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/20 selection:text-cyan-400">
+
+    <div id="loading-spinner" class="flex flex-col items-center justify-center">
+        <div class="w-16 h-16 border-4 border-cyan-500/30 border-t-cyan-400 rounded-full animate-spin"></div>
+        <p class="text-cyan-400 font-semibold mt-6 tracking-widest text-xs uppercase">Connecting to Apex Studio...</p>
+    </div>
+
+    <div id="scroll-progress"></div>
+
+    <div class="bg-slate-950 border-b border-slate-900 text-slate-400 text-[10px] md:text-xs py-2 px-4 sm:px-6 md:px-12 flex justify-between items-center transition-colors duration-300">
+        <div class="truncate mr-4">
+            <span class="mr-4"><i class="fa-solid fa-location-dot text-primary mr-1"></i> 1045 Medical Center Blvd, Suite 204</span>
+            <span class="hidden sm:inline"><i class="fa-solid fa-envelope text-primary mr-1"></i> care@apexdental.com</span>
+        </div>
+        <div>
+            <span class="font-semibold text-cyan-400 text-[9px] sm:text-xs"><i class="fa-solid fa-phone mr-1"></i> EMERGENCY: (555) 333-7890</span>
+        </div>
+    </div>
+
+    <nav id="navbar" class="sticky top-0 z-50 bg-slate-950/75 backdrop-blur-2xl py-4 sm:py-5 px-4 sm:px-6 md:px-12 flex justify-between items-center border-b border-slate-900/60 transition-all duration-300">
+        <a href="#" class="flex items-center space-x-2 sm:space-x-3 text-xl sm:text-2xl font-extrabold text-white transition-colors duration-300">
+            <i class="fa-solid fa-tooth text-primary text-2xl sm:text-3xl"></i>
+            <span>Apex<span class="text-cyan-400 font-light">Dental</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-6 lg:space-x-8 text-xs lg:text-sm font-medium text-slate-400 transition-colors duration-300">
+            <a href="#home" class="hover:text-cyan-400 transition-colors">Home</a>
+            <a href="#services" class="hover:text-cyan-400 transition-colors">Services</a>
+            <a href="#doctors" class="hover:text-cyan-400 transition-colors">Our Team</a>
+            <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+            <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+        </div>
+
+        <div class="flex items-center space-x-3 sm:space-x-4">
+            <a href="#book" class="hidden sm:inline-block bg-cyan-600 hover:bg-cyan-700 text-white text-[10px] md:text-xs font-semibold uppercase tracking-wider px-4 sm:px-6 py-2.5 sm:py-3 shadow-2xl shadow-cyan-600/20 rounded-xl transition-all duration-300">
+                Book Appointment
+            </a>
+            <button onclick="toggleMobileMenu()" class="md:hidden text-slate-400 text-lg sm:text-xl focus:outline-none ml-2">
+                <i id="menu-icon" class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-x-0 top-[65px] sm:top-[73px] z-40 bg-slate-950/98 backdrop-blur-2xl py-6 px-6 flex flex-col space-y-5 text-sm font-medium text-slate-400 border-t border-slate-900">
+        <a href="#home" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Home</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Services</a>
+        <a href="#doctors" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Our Team</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="hover:text-cyan-400">About</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Contact</a>
+        <div class="pt-4 border-t border-slate-900">
+            <a href="#book" onclick="toggleMobileMenu()" class="block bg-cyan-600 text-center text-white text-xs font-semibold uppercase tracking-wider py-3.5 rounded-xl shadow-lg">Book Appointment</a>
+        </div>
+    </div>
+
+    <section id="home" class="hero-bg min-h-[500px] md:min-h-[600px] flex items-center justify-center text-center px-4 sm:px-6 py-16 md:py-20 relative overflow-hidden transition-all duration-300">
+        <div class="max-w-4xl mx-auto relative z-10 flex flex-col items-center">
+            <span class="bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-3 sm:px-4 py-1 rounded-full text-[9px] sm:text-[10px] font-bold tracking-widest uppercase mb-4 sm:mb-6 inline-block">
+                <i class="fa-solid fa-award mr-1"></i> PREMIER DENTAL CLINIC
+            </span>
+            <h1 class="text-3xl sm:text-4xl md:text-6xl font-extrabold text-white leading-tight tracking-tight mb-4 sm:mb-6">
+                Premium Dental Care <br>
+                <span class="text-primary">For An Elegant Smile</span>
+            </h1>
+            <p class="text-slate-400 text-xs sm:text-sm md:text-base max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-2 sm:px-0">
+                Experience painless care and cosmetic dentistry using modern 3D techniques and sterilization protocols.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-10 sm:mb-14 w-full px-4 sm:px-0">
+                <a href="#book" class="bg-cyan-600 hover:bg-cyan-700 text-white text-[10px] sm:text-xs font-semibold uppercase tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl shadow-2xl shadow-cyan-500/10 transition-all w-full sm:w-auto">
+                    <i class="fa-regular fa-calendar-check mr-2"></i> Book Appointment
+                </a>
+                <a href="tel:5553337890" class="bg-slate-900/80 backdrop-blur-sm text-white border border-slate-800/60 font-semibold text-[10px] sm:text-xs uppercase tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl hover:bg-slate-800 transition-all w-full sm:w-auto">
+                    <i class="fa-solid fa-phone mr-2"></i> Call Now
+                </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl w-full text-center px-2 sm:px-0">
+                <div class="glass-card p-3 sm:p-4 rounded-xl">
+                    <i class="fa-solid fa-user-doctor text-cyan-400 text-xl sm:text-2xl mb-2"></i>
+                    <h4 class="text-white text-[9px] sm:text-[10px] font-bold tracking-widest uppercase">Expert Dentists</h4>
+                    <p class="text-slate-500 text-[8px] sm:text-[9px]">Global Board Certified</p>
+                </div>
+                <div class="glass-card p-3 sm:p-4 rounded-xl">
+                    <i class="fa-solid fa-shield-halved text-cyan-400 text-xl sm:text-2xl mb-2"></i>
+                    <h4 class="text-white text-[9px] sm:text-[10px] font-bold tracking-widest uppercase">Apex Sanitized</h4>
+                    <p class="text-slate-500 text-[8px] sm:text-[9px]">Medical-Grade Instruments</p>
+                </div>
+                <div class="glass-card p-3 sm:p-4 rounded-xl">
+                    <i class="fa-solid fa-medal text-cyan-400 text-xl sm:text-2xl mb-2"></i>
+                    <h4 class="text-white text-[9px] sm:text-[10px] font-bold tracking-widest uppercase">10+ Years Exp</h4>
+                    <p class="text-slate-500 text-[8px] sm:text-[9px]">5-Star Global Ratings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto transition-colors duration-300">
+        <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+            <span class="text-primary text-xs font-bold uppercase tracking-widest block mb-2">Our Capabilities</span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-4">Elite Procedures</h2>
+            <p class="text-slate-500 text-xs sm:text-sm max-w-xl mx-auto px-2">We provide bespoke, pain-free treatments for oral health and cosmetic smile design.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <div class="glass-card p-6 md:p-8 rounded-3xl">
+                <div class="w-12 h-12 md:w-14 md:h-14 bg-cyan-950/40 text-cyan-400 flex items-center justify-center rounded-2xl text-xl md:text-2xl mb-6 border border-cyan-500/20">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3 class="text-base md:text-lg font-bold text-white mb-3">Teeth Cleaning</h3>
+                <p class="text-slate-400 text-[11px] md:text-xs leading-relaxed mb-6">Gentle ultrasonic scaling designed to remove buildup and protect the enamel.</p>
+                <a href="#book" class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary hover:text-cyan-300">Book Session <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-3xl">
+                <div class="w-12 h-12 md:w-14 md:h-14 bg-cyan-950/40 text-cyan-400 flex items-center justify-center rounded-2xl text-xl md:text-2xl mb-6 border border-cyan-500/20">
+                    <i class="fa-solid fa-face-laugh-beam"></i>
+                </div>
+                <h3 class="text-base md:text-lg font-bold text-white mb-3">Teeth Whitening</h3>
+                <p class="text-slate-400 text-[11px] md:text-xs leading-relaxed mb-6">Laser-driven oxidative whitening sessions for up to 8 shades of improvement.</p>
+                <a href="#book" class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary hover:text-cyan-300">Book Session <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-3xl">
+                <div class="w-12 h-12 md:w-14 md:h-14 bg-cyan-950/40 text-cyan-400 flex items-center justify-center rounded-2xl text-xl md:text-2xl mb-6 border border-cyan-500/20">
+                    <i class="fa-solid fa-tooth"></i>
+                </div>
+                <h3 class="text-base md:text-lg font-bold text-white mb-3">Dental Implants</h3>
+                <p class="text-slate-400 text-[11px] md:text-xs leading-relaxed mb-6">Long-lasting titanium screws and porcelain crowns that look and feel natural.</p>
+                <a href="#book" class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary hover:text-cyan-300">Book Session <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-3xl">
+                <div class="w-12 h-12 md:w-14 md:h-14 bg-cyan-950/40 text-cyan-400 flex items-center justify-center rounded-2xl text-xl md:text-2xl mb-6 border border-cyan-500/20">
+                    <i class="fa-solid fa-signature"></i>
+                </div>
+                <h3 class="text-base md:text-lg font-bold text-white mb-3">Orthodontics</h3>
+                <p class="text-slate-400 text-[11px] md:text-xs leading-relaxed mb-6">Custom clear aligners designed to correct your bite and alignment.</p>
+                <a href="#book" class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary hover:text-cyan-300">Book Session <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-3xl">
+                <div class="w-12 h-12 md:w-14 md:h-14 bg-cyan-950/40 text-cyan-400 flex items-center justify-center rounded-2xl text-xl md:text-2xl mb-6 border border-cyan-500/20">
+                    <i class="fa-solid fa-microscope"></i>
+                </div>
+                <h3 class="text-base md:text-lg font-bold text-white mb-3">Root Canal</h3>
+                <p class="text-slate-400 text-[11px] md:text-xs leading-relaxed mb-6">Advanced endodontics treatment to remove internal infection and relieve pain.</p>
+                <a href="#book" class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary hover:text-cyan-300">Book Session <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-3xl">
+                <div class="w-12 h-12 md:w-14 md:h-14 bg-cyan-950/40 text-cyan-400 flex items-center justify-center rounded-2xl text-xl md:text-2xl mb-6 border border-cyan-500/20">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+                <h3 class="text-base md:text-lg font-bold text-white mb-3">Cosmetic Dentistry</h3>
+                <p class="text-slate-400 text-[11px] md:text-xs leading-relaxed mb-6">Premium porcelain veneers and smile makeovers to upgrade your aesthetic.</p>
+                <a href="#book" class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-primary hover:text-cyan-300">Book Session <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="py-16 md:py-24 px-4 sm:px-6 md:px-12 bg-slate-900/40 border-t border-b border-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+                <span class="text-primary text-xs font-bold uppercase tracking-widest block mb-2">Our Specialists</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-4">Apex Dental Professionals</h2>
+                <p class="text-slate-500 text-xs sm:text-sm">Experts who blend years of scientific expertise with elegant aesthetics.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-6 rounded-3xl text-center flex flex-col items-center">
+                    <img src="d1.jpg" alt="Dr. Richard Vance" class="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover border-4 border-cyan-500/20 mb-6 shadow-xl">
+                    <h3 class="text-base md:text-lg font-bold text-white mb-1">Dr. Richard Vance, DDS</h3>
+                    <p class="text-cyan-400 text-[9px] uppercase font-bold tracking-wider mb-4">Lead Implantologist</p>
+                    <p class="text-slate-400 text-[11px] md:text-xs leading-relaxed max-w-xs mb-6">12+ years specializing in painless root canal procedures and titanium-ceramic implants.</p>
+                    <div class="flex space-x-4 text-sm text-slate-500">
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-twitter text-base"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl text-center flex flex-col items-center">
+                    <img src="d2.jpg" alt="Dr. Emily Carter" class="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover border-4 border-cyan-500/20 mb-6 shadow-xl">
+                    <h3 class="text-base md:text-lg font-bold text-white mb-1">Dr. Emily Carter, DMD</h3>
+                    <p class="text-cyan-400 text-[9px] uppercase font-bold tracking-wider mb-4">Smile Specialist</p>
+                    <p class="text-slate-400 text-[11px] md:text-xs leading-relaxed max-w-xs mb-6">10+ years designing smiles with porcelain veneers, clear braces, and whitening procedures.</p>
+                    <div class="flex space-x-4 text-sm text-slate-500">
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-twitter text-base"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl text-center flex flex-col items-center sm:col-span-2 lg:col-span-1 max-w-md mx-auto lg:max-w-none">
+                    <img src="d3.jpg" alt="Dr. Peter Stone" class="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover border-4 border-cyan-500/20 mb-6 shadow-xl">
+                    <h3 class="text-base md:text-lg font-bold text-white mb-1">Dr. Peter Stone, MS</h3>
+                    <p class="text-cyan-400 text-[9px] uppercase font-bold tracking-wider mb-4">Orthodontist</p>
+                    <p class="text-slate-400 text-[11px] md:text-xs leading-relaxed max-w-xs mb-6">Board-certified in advanced surgical orthodontics for complex jaw realignments.</p>
+                    <div class="flex space-x-4 text-sm text-slate-500">
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-twitter text-base"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 px-4 sm:px-6 md:px-12 bg-slate-950 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+            <div>
+                <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2">Why Choose Us</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-6 leading-tight">Elevating Standard To A Medical Art</h2>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-8">
+                    We use premium non-toxic, eco-conscious solvents designed to maximize hygiene while reducing carbon footprints.
+                </p>
+
+                <div class="grid grid-cols-2 gap-6 text-left">
+                    <div>
+                        <h4 class="text-white font-bold mb-1 text-sm"><i class="fa-solid fa-user-shield text-cyan-400 mr-2"></i> Vetted Pros</h4>
+                        <p class="text-slate-500 text-[10px] md:text-xs">Background-checked and certified crew.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-1 text-sm"><i class="fa-solid fa-leaf text-cyan-400 mr-2"></i> Non-Toxic</h4>
+                        <p class="text-slate-500 text-[10px] md:text-xs">Environmentally conscious products.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-1 text-sm"><i class="fa-solid fa-headset text-cyan-400 mr-2"></i> Concierge</h4>
+                        <p class="text-slate-500 text-[10px] md:text-xs">24/7 VIP assistance for your schedule.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-1 text-sm"><i class="fa-solid fa-wallet text-cyan-400 mr-2"></i> Guarantees</h4>
+                        <p class="text-slate-500 text-[10px] md:text-xs">Unmatched standards or we re-clean free.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative h-[360px] sm:h-[420px] md:h-[480px] rounded-3xl overflow-hidden border border-slate-900">
+                <img src="dental interior.jpg" alt="Clinic Interior" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 px-4 sm:px-6 md:px-12 bg-slate-900/40 border-t border-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+                <span class="text-primary text-xs font-bold uppercase tracking-widest block mb-2">Transformations</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-4">Apex Smile Gallery</h2>
+                <p class="text-slate-500 text-xs sm:text-sm">Real procedures performed by our certified team.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card rounded-3xl overflow-hidden">
+                    <div class="h-60 overflow-hidden relative">
+                        <img src="card1.webp" alt="Smile 1" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-slate-950/80 text-cyan-400 font-bold text-[9px] px-3 py-1 rounded-full uppercase tracking-wider">Porcelain Veneers</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-white font-bold text-base mb-2">Crown & Aesthetic Fixation</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Completed in just two clinical visits using CAD/CAM 3D-milling equipment.</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-3xl overflow-hidden">
+                    <div class="h-60 overflow-hidden relative">
+                        <img src="card2.jpg" alt="Smile 2" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-slate-950/80 text-cyan-400 font-bold text-[9px] px-3 py-1 rounded-full uppercase tracking-wider">Aligners</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-white font-bold text-base mb-2">Gapped Teeth Correction</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">A 12-month clear aligner therapy to correct a cross-bite and close gaps.</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-3xl overflow-hidden sm:col-span-2 lg:col-span-1 max-w-md mx-auto sm:max-w-none">
+                    <div class="h-60 overflow-hidden relative">
+                        <img src="card3.jpg" alt="Smile 3" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-slate-950/80 text-cyan-400 font-bold text-[9px] px-3 py-1 rounded-full uppercase tracking-wider">Teeth Whitening</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-white font-bold text-base mb-2">Laser Stain Oxidation</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Oxidative cleaning treatment removing deep dietary stains without weakening enamel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 px-4 sm:px-6 md:px-12 bg-slate-950 transition-colors duration-300">
+        <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+            <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2">Testimonials</span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-4">Patient Experiences</h2>
+            <p class="text-slate-500 text-xs sm:text-sm max-w-xl mx-auto">Hear what our clients have to say about our advanced clinical atmosphere.</p>
+        </div>
+
+        <div class="max-w-5xl mx-auto relative overflow-hidden h-[360px] sm:h-[320px] flex items-center">
+            <div id="testimonialSlider" class="flex transition-transform duration-700 ease-in-out w-full">
+                
+                <div class="min-w-full px-2 sm:px-4 flex justify-center">
+                    <div class="glass-card p-6 md:p-10 rounded-3xl max-w-3xl mx-auto text-center flex flex-col items-center">
+                        <div class="flex items-center space-x-1 text-cyan-400 mb-6">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed mb-8">
+                            "I experienced severe dental anxiety before visiting Apex. The doctor made my implant process completely painless and comforting. My new smile is absolutely natural!"
+                        </p>
+                        <div class="flex items-center space-x-4 flex-col sm:flex-row gap-4">
+                            <img src="p1.jpeg" alt="Patient 1" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover">
+                            <div class="text-center sm:text-left">
+                                <h4 class="text-white font-bold text-xs sm:text-sm">Margaret Sterling</h4>
+                                <p class="text-cyan-400 text-[10px]">Business Executive</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-full px-2 sm:px-4 flex justify-center">
+                    <div class="glass-card p-6 md:p-10 rounded-3xl max-w-3xl mx-auto text-center flex flex-col items-center">
+                        <div class="flex items-center space-x-1 text-cyan-400 mb-6">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed mb-8">
+                            "Apex Dental's whitening and ceramic veneer work is 10/10. The clinic has a luxury, stress-free aesthetic, and the concierge staff is always welcoming."
+                        </p>
+                        <div class="flex items-center space-x-4 flex-col sm:flex-row gap-4">
+                            <img src="p2.jpeg" alt="Patient 2" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover">
+                            <div class="text-center sm:text-left">
+                                <h4 class="text-white font-bold text-xs sm:text-sm">Jonathan Bradley</h4>
+                                <p class="text-cyan-400 text-[10px]">Managing Director</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button onclick="prevSlide()" class="absolute left-2 sm:left-4 bg-slate-900 border border-slate-800 text-cyan-400 hover:text-white hover:bg-cyan-600/60 p-2 sm:p-3 rounded-full transition-all">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button onclick="nextSlide()" class="absolute right-2 sm:right-4 bg-slate-900 border border-slate-800 text-cyan-400 hover:text-white hover:bg-cyan-600/60 p-2 sm:p-3 rounded-full transition-all">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="book" class="py-16 md:py-24 px-4 sm:px-6 md:px-12 bg-slate-900/30 border-t border-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
+            <div>
+                <span class="text-primary text-xs font-semibold uppercase block mb-2">Book an Appointment</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">Schedule Your Treatment</h2>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-8">
+                    Complete the form, and our concierge will contact you within 30 minutes to confirm your appointment details.
+                </p>
+
+                <div class="space-y-6 mb-8 text-xs text-slate-400 transition-colors duration-300">
+                    <div class="flex items-start space-x-3">
+                        <i class="fa-solid fa-location-dot text-cyan-400 mt-1"></i>
+                        <span>1045 Medical Center Blvd, Suite 5A, <br>New York, NY 10001</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-envelope text-cyan-400"></i>
+                        <span>care@apexdental.com</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-phone text-cyan-400"></i>
+                        <span>(555) 333-7890 / (555) 333-7892</span>
+                    </div>
+                </div>
+
+                <div class="h-[220px] sm:h-[240px] rounded-3xl overflow-hidden border border-slate-800">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869426!2d-74.11976397302484!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1684340706241!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <form id="appointmentForm" onsubmit="handleBooking(event)" class="glass-card p-6 md:p-10 rounded-3xl space-y-5 shadow-2xl">
+                <h3 class="text-lg font-bold text-white mb-2">Request Session</h3>
+                
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="name">Your Name*</label>
+                    <input type="text" id="name" class="w-full bg-slate-950 border border-slate-900 rounded-xl px-4 py-3.5 text-xs text-slate-200 focus:border-cyan-500/40 focus:outline-none transition-all" placeholder="Alexander Hamilton">
+                    <p id="nameError" class="text-red-400 text-[10px] hidden mt-1">Please enter a valid name.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="phone">Phone Number*</label>
+                    <input type="tel" id="phone" class="w-full bg-slate-950 border border-slate-900 rounded-xl px-4 py-3.5 text-xs text-slate-200 focus:border-cyan-500/40 focus:outline-none transition-all" placeholder="(555) 000-0000">
+                    <p id="phoneError" class="text-red-400 text-[10px] hidden mt-1">Please enter a valid phone (min 10 digits).</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="email">Email Address*</label>
+                    <input type="email" id="email" class="w-full bg-slate-950 border border-slate-900 rounded-xl px-4 py-3.5 text-xs text-slate-200 focus:border-cyan-500/40 focus:outline-none transition-all" placeholder="alexander@domain.com">
+                    <p id="emailError" class="text-red-400 text-[10px] hidden mt-1">Please enter a valid email address.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="serviceSelect">Select Treatment</label>
+                    <select id="serviceSelect" class="w-full bg-slate-950 border border-slate-900 rounded-xl px-4 py-3.5 text-xs text-slate-200 focus:border-cyan-500/40 focus:outline-none transition-all">
+                        <option value="Teeth Cleaning">Teeth Cleaning</option>
+                        <option value="Teeth Whitening">Teeth Whitening</option>
+                        <option value="Dental Implants">Dental Implants</option>
+                        <option value="Orthodontics">Orthodontics</option>
+                        <option value="Root Canal">Root Canal</option>
+                        <option value="Cosmetic Dentistry">Cosmetic Dentistry</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="date">Date & Time*</label>
+                    <input type="datetime-local" id="date" class="w-full bg-slate-950 border border-slate-900 rounded-xl px-4 py-3.5 text-xs text-slate-200 focus:border-cyan-500/40 focus:outline-none transition-all">
+                    <p id="dateError" class="text-red-400 text-[10px] hidden mt-1">Please select a valid future date.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="message">Medical Note (Optional)</label>
+                    <textarea id="message" rows="2" class="w-full bg-slate-950 border border-slate-900 rounded-xl px-4 py-3.5 text-xs text-slate-200 focus:border-cyan-500/40 focus:outline-none transition-all" placeholder="Any special requests or notes."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-3.5 rounded-xl shadow-xl shadow-cyan-600/10 transition-all text-xs">
+                    Confirm Appointment Request
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <div id="successModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-6 bg-slate-950/80 backdrop-blur-md">
+        <div class="glass-card p-10 rounded-3xl max-w-sm text-center border border-cyan-500/20 shadow-2xl">
+            <div class="w-16 h-16 bg-cyan-950/40 text-cyan-400 mx-auto flex items-center justify-center rounded-2xl text-2xl mb-6 border border-cyan-500/20">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-white text-xl font-bold mb-3">Session Scheduled</h3>
+            <p class="text-slate-400 text-xs mb-8">
+                Your request is received! Our concierge team will confirm your session within 30 minutes.
+            </p>
+            <button onclick="closeModal()" class="w-full bg-cyan-600 text-white font-semibold py-3 rounded-xl hover:bg-cyan-700 transition-all text-xs">
+                Understand & Close
+            </button>
+        </div>
+    </div>
+
+    <section id="about" class="py-16 md:py-24 border-t border-slate-900 px-4 sm:px-6 md:px-12 bg-slate-900/40 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+            <div>
+                <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2">Our Experience</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-6 leading-tight">Elevating Sanitation To A Professional Art</h2>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
+                    ApexDental was founded in 2018 to redefine household and commercial cleanliness. We use premium non-toxic, eco-conscious solvents designed to maximize hygiene while reducing carbon footprints.
+                </p>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-8">
+                    Our crew members undergo stringent hospitality and safety checks, ensuring absolute trust and maximum professionalism for your property.
+                </p>
+                <div class="flex items-center justify-between sm:space-x-8 text-center sm:text-left gap-4">
+                    <div>
+                        <div class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white">4,500+</div>
+                        <div class="text-slate-500 text-[10px]">Sessions</div>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl md:text-3xl font-extrabold text-cyan-400">12+</div>
+                        <div class="text-slate-500 text-[10px]">Experts</div>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl md:text-3xl font-extrabold text-cyan-400">4.9/5</div>
+                        <div class="text-slate-500 text-[10px]">Rating</div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative h-[360px] sm:h-[420px] md:h-[480px]">
+                <img src="l1.webp" alt="Spotless Setup" class="w-4/5 h-4/5 object-cover rounded-3xl shadow-2xl border border-slate-800">
+                <img src="l2.jpg" alt="Detailing" class="absolute bottom-0 right-0 w-3/5 h-3/5 object-cover rounded-3xl shadow-2xl border-4 border-slate-950">
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-slate-950 text-slate-500 py-10 px-4 sm:px-6 md:px-12 text-[10px] sm:text-xs border-t border-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <div class="flex items-center space-x-3 text-white text-sm font-extrabold">
+                <i class="fa-solid fa-tooth text-cyan-400 text-xl"></i>
+                <span>Apex<span class="text-cyan-400 font-light">Dental</span></span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+                <a href="#home" class="hover:text-white transition-colors">Home</a>
+                <a href="#services" class="hover:text-white transition-colors">Services</a>
+                <a href="#doctors" class="hover:text-white transition-colors">Our Team</a>
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+            <div class="flex justify-center space-x-4 text-sm">
+                <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center border-t border-slate-900 mt-8 pt-6">
+            © 2026 ApexDental Services Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-4 sm:right-6 z-40 flex flex-col gap-3">
+        <a href="#book" class="bg-cyan-600 text-white p-3.5 sm:p-4 rounded-full shadow-2xl shadow-cyan-600/20 flex items-center justify-center transition-all animate-bounce hover:scale-105" title="Book Now">
+            <i class="fa-solid fa-calendar-plus text-base sm:text-lg"></i>
+        </a>
+        <a href="https://wa.me/15553337890" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 sm:p-4 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-105" title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+        </a>
+        <button onclick="scrollToTop()" id="backTopBtn" class="hidden bg-slate-800 text-cyan-400 p-3.5 sm:p-4 rounded-full shadow-2xl flex items-center justify-center transition-all hover:bg-slate-700 hover:scale-105" title="Back to Top">
+            <i class="fa-solid fa-chevron-up text-base sm:text-lg"></i>
+        </button>
+    </div>
+
+    <script>
+        // Page Preloader
+        window.addEventListener('load', () => {
+            const spinner = document.getElementById('loading-spinner');
+            spinner.style.opacity = '0';
+            setTimeout(() => {
+                spinner.style.display = 'none';
+            }, 600);
+
+            // Configure Date Input Minimum Constraint
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('date').min = now.toISOString().slice(0, 16);
+        });
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const icon = document.getElementById("menu-icon");
+            menu.classList.toggle("hidden");
+            icon.className = menu.classList.contains("hidden") ? "fa-solid fa-bars" : "fa-solid fa-xmark";
+        }
+
+        // Testimonial Autoplay Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('#testimonialSlider > div');
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            const wrapper = document.getElementById('testimonialSlider');
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        setInterval(() => {
+            nextSlide();
+        }, 6000);
+
+        // Booking Validation
+        function handleBooking(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const date = document.getElementById("date").value;
+
+            const nameError = document.getElementById("nameError");
+            const phoneError = document.getElementById("phoneError");
+            const emailError = document.getElementById("emailError");
+            const dateError = document.getElementById("dateError");
+
+            let isValid = true;
+
+            if (name.length < 2) {
+                nameError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                nameError.classList.add("hidden");
+            }
+
+            const phoneRegex = /^\+?[0-9\s()-]{10,20}$/;
+            if (!phoneRegex.test(phone)) {
+                phoneError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                phoneError.classList.add("hidden");
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                emailError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                emailError.classList.add("hidden");
+            }
+
+            const selectedDate = new Date(date);
+            const now = new Date();
+            if (!date || selectedDate <= now) {
+                dateError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                dateError.classList.add("hidden");
+            }
+
+            if (isValid) {
+                document.getElementById("successModal").classList.remove("hidden");
+                document.getElementById("appointmentForm").reset();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById("successModal").classList.add("hidden");
+        }
+
+        // Scroll percentage indicator & Back To Top
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+            const backTopBtn = document.getElementById('backTopBtn');
+            if (winScroll > 450) {
+                backTopBtn.classList.remove('hidden');
+            } else {
+                backTopBtn.classList.add('hidden');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
